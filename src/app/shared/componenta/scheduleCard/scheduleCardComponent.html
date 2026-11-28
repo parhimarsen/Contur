@@ -1,0 +1,65 @@
+<div class="card" [class.dark-theme]="isDarkTheme()">
+  <div class="card-body">
+    <!-- Шапка карточки с переключателем темы -->
+    <div class="card-header">
+      <h2 class="card-title">{{ scheduleData.title }}</h2>
+      <button
+        type="button"
+        class="theme-toggle"
+        (click)="toggleTheme()"
+        [title]="isDarkTheme() ? 'Включить светлую тему' : 'Включить тёмную тему'"
+      >
+        {{ isDarkTheme() ? '☀️' : '🌙' }}
+      </button>
+    </div>
+
+    <!-- Список задач -->
+    <div class="schedule-list">
+      @for (item of scheduleData.items; track $index) {
+        @if (item.name || item.timeFrom) {
+          <div class="schedule-item">
+            <span class="item-name" [style.color]="item.color || 'inherit'">
+              {{ item.name || 'Без названия' }}
+            </span>
+            @if (item.timeFrom) {
+              <span class="item-time">{{ item.timeFrom }}</span>
+            }
+          </div>
+        }
+      }
+    </div>
+
+    <!-- Сворачиваемый блок «Подробнее» -->
+    @if (scheduleData.description?.length) {
+      <div class="details-section">
+        <button
+          type="button"
+          class="details-toggle"
+          (click)="toggleDetails()"
+          [attr.aria-expanded]="isDetailsOpen()"
+        >
+          <span>Подробнее ({{ scheduleData.description.length }})</span>
+          <span class="chevron" [class.open]="isDetailsOpen()">▼</span>
+        </button>
+
+        @if (isDetailsOpen()) {
+          <div class="notes-list">
+            @for (item of scheduleData.description; track $index) {
+              <div class="note-card">
+                <div class="note-header">
+                  <span class="note-text">{{ item.text }}</span>
+                  @if (item.author) {
+                    <span class="note-author">{{ item.author }}</span>
+                  }
+                </div>
+                @if (item.sense) {
+                  <p class="note-sense">{{ item.sense }}</p>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

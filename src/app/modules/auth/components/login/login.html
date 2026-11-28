@@ -1,0 +1,16 @@
+<div class="form">
+  <h1>Login</h1>
+  <form [formGroup]="form" (ngSubmit)="onSubmit($event)">
+    <mat-form-field class="example-full-width">
+      <mat-label>E-mail</mat-label>
+      <input type="email" formControlName="email" matInput />
+      <mat-error>{{ getErrorMessage('email') }}</mat-error>
+    </mat-form-field>
+    <mat-form-field class="example-full-width">
+      <mat-label>Password</mat-label>
+      <mat-error>{{ getErrorMessage('password') }}</mat-error>
+      <input formControlName="password" matInput type="password" />
+    </mat-form-field>
+    <button matButton color="'primary'" [disabled]="!form.valid">Submit</button>
+  </form>
+</div>

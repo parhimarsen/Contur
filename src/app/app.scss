@@ -1,0 +1,94 @@
+header {
+  height: auto;
+  background-color: #e4e1e1;
+}
+
+//#region table
+.table {
+  display: flex;
+  flex-direction: column; /* Строки идут вертикально друг за другом */
+  width: 100%;
+  border: 1px solid #ccc;
+}
+
+.table-row {
+  display: flex; /* Ячейки внутри строки выстраиваются в ряд */
+  border-bottom: 1px solid #eee;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-header {
+  font-weight: bold;
+  background-color: #f5f5f5;
+}
+
+.table-cell {
+  flex: 1; /* Все ячейки равномерно делят ширину строки */
+  border-right: 1px solid #ccc;
+  &:last-child {
+    border-right: none;
+  }
+  font-weight: bold;
+  padding: 10px;
+}
+//#endregion
+
+//#region card
+.card {
+  width: 400px;
+  background-color: #ffffff;
+  border-radius: 10px; //Скругление углов у прямоугольника
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-title {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.card-text {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+//#endregion
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.center {
+  margin: 0 auto;
+}
+
+.width-100 {
+  width: 100px;
+}
+
+.width-200 {
+  width: 200px;
+}
+
+.width-300 {
+  width: 300px;
+}
+
+label {
+  font-size: 20px;
+}

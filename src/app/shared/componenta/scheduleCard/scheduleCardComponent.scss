@@ -1,0 +1,251 @@
+/* Переменные для светлой темы (по умолчанию) */
+.card {
+  --bg-card: #ffffff;
+  --bg-subtle: #f3f4f6;
+  --bg-note: #f9fafb;
+  --bg-hover: #f3f4f6;
+  --text-main: #1f2937;
+  --text-title: #111827;
+  --text-muted: #6b7280;
+  --text-badge: #4b5563;
+  --border-color: #e5e7eb;
+  --card-border: #f0f0f0;
+  --accent-color: #6366f1;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.1);
+
+  width: 400px;
+  height: 580px;
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--card-border);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+/* Переопределение переменных для тёмной темы */
+.card.dark-theme {
+  --bg-card: #1e293b;
+  --bg-subtle: #334155;
+  --bg-note: #0f172a;
+  --bg-hover: #334155;
+  --text-main: #e2e8f0;
+  --text-title: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-badge: #cbd5e1;
+  --border-color: #334155;
+  --card-border: #334155;
+  --accent-color: #818cf8;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-body {
+  padding: 24px;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1; /* Занимает всё доступное пространство по высоте */
+  overflow-y: auto; /* Включает прокрутку, если задач много */
+  padding-right: 6px; /* Небольшой отступ, чтобы скроллбар не прилипал к времени */
+}
+
+/* Шапка */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+}
+
+.theme-toggle {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.08);
+}
+
+/* Список задач */
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.schedule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border-color);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.schedule-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.schedule-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.item-name {
+  font-weight: 600;
+  flex: 1;
+}
+
+.item-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-badge);
+  background-color: var(--bg-subtle);
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* Сворачиваемый блок «Подробнее» */
+.details-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.details-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 8px 10px;
+  margin: 0 -10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.details-toggle:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-title);
+}
+
+.chevron {
+  font-size: 10px;
+  transition: transform 0.25s ease;
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  max-height: 160px;
+  overflow-y: auto;
+  padding-right: 4px;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.note-card {
+  background-color: var(--bg-note);
+  border-left: 3px solid var(--accent-color);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.note-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-title);
+}
+
+.note-author {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-badge);
+  background-color: var(--bg-subtle);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.note-sense {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
