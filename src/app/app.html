@@ -48,36 +48,88 @@
   }
 </style>
 
-<header>
-  <div
-    class="center width-300"
-    style="display: flex; flex-direction: column; align-items: center; font-weight: bold"
-  >
-    <div style="display: flex; margin: 5px">
-      <span>BelarusBank: {{ isVisible ? Money.cash : '*****' }} {{ Money.currency }}</span>
-      <button style="margin-left: 5px" (click)="ShowHide()">{{ ButtonStr }}</button>
-    </div>
-    <div style="display: flex; margin: 5px">
-      <input type="number" placeholder="Задайте значение" [(ngModel)]="value3" />
-      <button style="margin-left: 5px; white-space: nowrap" (click)="setMoney(value3)">
-        Отредактировать сумму
+<div class="bank-card">
+  <!-- Блок баланса -->
+  <div class="balance-header">
+    <div class="balance-info">
+      <span>BelarusBank</span>
+      <div class="balance-amount">{{ isVisible ? Money.cash : '*****' }} {{ Money.currency }}</div>
+      <button class="btn-show" (click)="ShowHide()">
+        {{ ButtonStr }}
       </button>
     </div>
-    <div style="display: flex; margin: 5px">
-      <input type="number" placeholder="Оккуратно введите число" [(ngModel)]="value1" />
-      <button [disabled]="!isDisabled" style="margin-left: 5px" (click)="AddCash(value1)">
-        Заработал
-      </button>
-    </div>
-    <div style="display: flex; margin: 5px">
-      <input type="number" placeholder="Оккуратно введите число" [(ngModel)]="value2" />
-      <button [disabled]="!isDisabled" style="margin-left: 5px" (click)="GetCash(value2)">
-        Потратил
-      </button>
-    </div>
-    <button [disabled]="isDisabled" (click)="saveToStorage2()">Refresh</button>
   </div>
-</header>
+
+  <button
+    type="button"
+    [class.dark-theme]="isDarkTheme"
+    style="
+      position: absolute;
+      top: 50px;
+      right: 50px;
+      background: var(--bg-absolute-button);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+    "
+    (click)="toggleTheme()"
+    [title]="isDarkTheme ? 'Включить светлую тему' : 'Включить тёмную тему'"
+  >
+    {{ isDarkTheme ? '☀️' : '🌙' }}
+  </button>
+
+  <div class="action-row">
+    <input type="number" class="bank-input" placeholder="Задайте значение" [(ngModel)]="value3" />
+    <button class="btn btn-edit" (click)="setMoney(value3)">Отредактировать сумму</button>
+  </div>
+
+  <div class="action-row">
+    <input
+      type="number"
+      class="bank-input"
+      placeholder="Аккуратно введите число"
+      [(ngModel)]="value1"
+    />
+    <button
+      class="btn btn-income"
+      [disabled]="!isDisabled"
+      style="margin-left: 5px"
+      (click)="AddCash(value1)"
+    >
+      Заработал
+    </button>
+  </div>
+
+  <div class="action-row">
+    <input
+      type="number"
+      class="bank-input"
+      placeholder="Аккуратно введите число"
+      [(ngModel)]="value2"
+    />
+    <button
+      class="btn btn-expense"
+      [disabled]="!isDisabled"
+      style="margin-left: 5px"
+      (click)="GetCash(value2)"
+    >
+      Потратил
+    </button>
+  </div>
+
+  <div class="footer-row">
+    <button class="btn-refresh" [disabled]="isDisabled" (click)="saveToStorage2()">Refresh</button>
+  </div>
+</div>
 <main class="main">
   <div class="content">
     <div class="left-side"></div>
@@ -85,9 +137,10 @@
       <!-- архитектурный процесс - Декомпозиция -->
       <!-- паттерн Smart & Dumb Components (Presentational глупый) ScheduleCardComponent -->
       <!-- (Smart) App, принцип DRY заменил дублирующийся код -->
+      <!-- Блок выбора отчёта для печати (скроется при отправке на принтер) -->
       <ng-container #Schedule>
         <h1>Schedule</h1>
-        <div style="display: flex; flex-wrap: wrap">
+        <div style="display: flex; justify-content: space-around; flex-wrap: wrap">
           <!-- Smart & Dumb pattern reusing dublicates (7 cards) -->
           <!-- <div class="card">
             <div class="card-body">
@@ -117,268 +170,179 @@
             </div>
           </div> -->
           <!-- cntrl+shift+f (Привычка) -->
-          <app-schedule-card [scheduleData]="mondaySchedule" />
-          <app-schedule-card [scheduleData]="tuesdaySchedule" />
-          <app-schedule-card [scheduleData]="wendsdaySchedule" />
-          <app-schedule-card [scheduleData]="thundaySchedule" />
-          <app-schedule-card [scheduleData]="fridaySchedule" />
-          <app-schedule-card [scheduleData]="suturdaySchedule" />
-          <app-schedule-card [scheduleData]="sundaySchedule" />
+
+          <app-schedule-card
+            [scheduleData]="mondaySchedule"
+            [isDarkTheme]="isDarkTheme"
+            (statusToggle)="onToggleStatus(mondaySchedule, $event)"
+          />
+          <app-schedule-card
+            [scheduleData]="tuesdaySchedule"
+            [isDarkTheme]="isDarkTheme"
+            (statusToggle)="onToggleStatus(tuesdaySchedule, $event)"
+          />
+          <app-schedule-card
+            [scheduleData]="wendsdaySchedule"
+            [isDarkTheme]="isDarkTheme"
+            (statusToggle)="onToggleStatus(wendsdaySchedule, $event)"
+          />
+          <app-schedule-card
+            [scheduleData]="thundaySchedule"
+            [isDarkTheme]="isDarkTheme"
+            (statusToggle)="onToggleStatus(thundaySchedule, $event)"
+          />
+          <app-schedule-card
+            [scheduleData]="fridaySchedule"
+            [isDarkTheme]="isDarkTheme"
+            (statusToggle)="onToggleStatus(fridaySchedule, $event)"
+          />
+          <app-schedule-card
+            [scheduleData]="suturdaySchedule"
+            [isDarkTheme]="isDarkTheme"
+            (statusToggle)="onToggleStatus(suturdaySchedule, $event)"
+          />
+          <app-schedule-card
+            [scheduleData]="sundaySchedule"
+            [isDarkTheme]="isDarkTheme"
+            (statusToggle)="onToggleStatus(sundaySchedule, $event)"
+          />
         </div>
 
         <hr style="margin: 10px 0" />
       </ng-container>
 
       <ng-container #TodoHospitalList>
-        <h1>Todo Hospital List</h1>
-        <div class="table">
-          @for (item of sortedHospitalItems(); track item.title) {
-            <div class="table-row">
-              <span class="table-cell">{{ item.title || '' }}</span>
-              <div
-                class="table-cell"
-                [innerHtml]="
-                  item.description
-                    | highlight
-                      : [
-                          { blockOfText: 'не обязательно', color: 'red' },
-                          { blockOfText: 'Забрать в 301 кабинете результаты', color: 'red' },
-                          { blockOfText: 'Так и получилось', color: 'green' },
-                          {
-                            blockOfText:
-                              'пойми разницу между 07:00 - 09:00(работающие) и 09:00 - 11:00(остальные)',
-                            color: 'green',
-                          },
-                          {
-                            blockOfText: 'можно было уйти, интуитивно ты же понял!',
-                            color: 'yellow',
-                          },
-                          {
-                            blockOfText: 'Сжимаешь кулак во время процедуры',
-                            color: 'green',
-                          },
-                          {
-                            blockOfText: 'важно оплатить санацию',
-                            color: 'green',
-                          },
-                        ]
-                "
-              ></div>
-              <!-- <span class="table-cell">{{ item.date || '' }}</span>
-              <span class="table-cell">{{ item.isActive ? '&#10005;' : '&#10003;' }}</span> -->
+        <section class="hospital-section">
+          <h2 class="section-title">Todo Hospital List</h2>
+
+          <div class="table-container">
+            <!-- Шапка таблицы (по желанию можно убрать) -->
+            <div class="table-row table-header">
+              <div class="table-cell">Процедура / Анализы</div>
+              <div class="table-cell">Примечание и время</div>
+              <div class="table-cell">Статус</div>
             </div>
-          }
-        </div>
+
+            @for (item of conturState.sortedHospitalItems(); track item.title) {
+              <div class="table-row">
+                <div class="table-cell cell-title">
+                  {{ item.title || 'Без названия' }}
+                </div>
+
+                <div
+                  class="table-cell cell-desc"
+                  [innerHTML]="item.description | highlight: hospitalHighlightRules"
+                ></div>
+
+                <div class="table-cell cell-status">
+                  <app-status-badge [status]="item.status" [dateLabel]="item.dateVidachi" />
+                </div>
+              </div>
+            }
+          </div>
+        </section>
         <hr style="margin: 10px 0" />
       </ng-container>
 
       <ng-container #TodoITList>
         <h1>Todo IT List</h1>
         <div class="table">
-          @for (item of sortedItItems(); track item.title) {
+          @for (item of conturState.itemsIT(); track item.title) {
             <div class="table-row">
-              <div
-                class="table-cell"
-                [innerHTML]="
-                  item.title
-                    | highlight: [{ blockOfText: 'для продуктового магазина', color: 'red' }]
-                "
-              ></div>
+              <div class="table-cell" [innerHTML]="item.title | highlight: itHighlightRules"></div>
               <div class="table-cell" [innerHtml]="item.description"></div>
-              <!-- <span class="table-cell">{{ item.date || '' }}</span>
-              <span class="table-cell">{{ item.isActive ? '&#10005;' : '&#10003;' }}</span> -->
+              <span class="table-cell">
+                @switch (item.status) {
+                  @case ('completed') {
+                    ✅ Готово
+                  }
+                  @case ('paused') {
+                    ⏳ Пауза
+                  }
+                  @case ('closed') {
+                    🚫 С ошибкой
+                  }
+                  @default {
+                    🕒 Запланировано
+                  }
+                }
+              </span>
             </div>
           }
         </div>
       </ng-container>
 
-      <!-- Сделать нормальную сортировку когда-нибудь -->
+      <ng-container #Print>
+        <div class="print-controls no-print" style="margin: 20px 0">
+          <label for="month-select">Выберите месяц для печати квитанции:</label>
+
+          <select
+            id="month-select"
+            #monthSelect
+            style="margin-left: 10px"
+            (change)="onSelectMonth(monthSelect.value)"
+          >
+            <option value="">-- Выберите месяц --</option>
+            @for (m of savedMonths; track m.id) {
+              <option [value]="m.id">
+                {{ m.label }}
+              </option>
+            }
+          </select>
+
+          <!-- Кнопка, чтобы закрыть предпросмотр квитанции -->
+          <button
+            class="btn btn-secondary"
+            style="margin-left: 10px"
+            (click)="selectedMonthReport = null"
+          >
+            Закрыть квитанцию
+          </button>
+        </div>
+
+        <app-expense-receipt-component
+          [report]="selectedMonthReport"
+        ></app-expense-receipt-component>
+      </ng-container>
+
       <ng-container #Evroopt>
-        <div style="display: flex">
-          <div class="center width-200 flex-column">
-            <h3>Мои покупки</h3>
-            @for (item of myProducts('Apteka'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купил: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-            @for (item of myProducts('Evroopt'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купил: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-            @for (item of myProducts('Metro'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купил: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-            @for (item of myProducts('Papa Doner'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купил: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-            @for (item of myProducts('Question'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купил: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-            @for (item of myProducts('Sosedi'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купил: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-            @for (item of myProducts('Wildberries'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купил: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-            <!-- Место, где покупаю только я -->
-            @for (item of myProducts('Hospital'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купил: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-
-            <label>Итого мои покупки:</label>
-            <span>{{ totalSum('my').toFixed(2) }} р.</span>
-          </div>
-
-          <div class="center width-200 flex-column">
-            <h3>Мамины покупки</h3>
-            @for (item of momProducts('Apteka'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купила: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-            @for (item of momProducts('Evroopt'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купила: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-            @for (item of momProducts('Metro'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купила: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-            @for (item of momProducts('Papa Doner'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купила: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-            @for (item of momProducts('Question'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купила: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-            @for (item of momProducts('Sosedi'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купила: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-            @for (item of momProducts('Wildberries'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                <p style="font-weight: bold">Где купила: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-            @for (item of momProducts('Tair'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                @if (item.isPossiblePriceExist == true) {
-                  <p [style.color]="'red'">ЧЕКА НЕТУ</p>
-                }
-                <p style="font-weight: bold">Где купила: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-
-            @for (item of dadProducts('Groshik'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                @if (item.isPossiblePriceExist == true) {
-                  <p [style.color]="'red'">ЧЕКА НЕТУ</p>
-                }
-                <p style="font-weight: bold">Где купил: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-
-            <label>Итого мамины покупки:</label>
-            <span>{{ totalSum('mom').toFixed(2) }} р.</span>
-          </div>
-
-          <div class="center width-200 flex-column">
-            <h3>Папины покупки</h3>
-            @for (item of dadProducts('Groshik'); track item.id) {
-              <div class="product-row" style="margin: 5px 0">
-                <p>{{ item.name }} ({{ item.price }} р.)</p>
-                @if (item.isPossiblePriceExist == true) {
-                  <p [style.color]="'red'">ЧЕКА НЕТУ</p>
-                }
-                <p style="font-weight: bold">Где купил: {{ item.shop }}</p>
-
-                <input type="number" [(ngModel)]="item.count" min="0" />
-              </div>
-            }
-
-            <label>Итого папины покупки:</label>
-            <span>{{ totalSum('dad').toFixed(2) }} р.</span>
-          </div>
+        <!-- Если хотите оставить общий итог по всем чекам (бывший category === null) -->
+        <div class="container">
+          <h2>Общий итог: {{ overallTotal | number: '1.2-2' }} р.</h2>
         </div>
 
-        <div
-          class="center width-200"
-          style="display: flex; flex-direction: column; margin-top: 20px"
-        >
-          <strong>Общая сумма: {{ totalSum(null).toFixed(2) }} р.</strong>
-          <button class="width-200" (click)="saveToStorage()">Save</button>
-        </div>
+        <ng-container #tabWithSwitchingFunctionality>
+          <button class="btn btn-primary center mg-bottom-20" (click)="saveToStorage()">
+            Сохранить расходы за месяц
+          </button>
+          <div class="tabs">
+            <!-- tabTitles -->
+            <button class="tab-btn" [class.active]="activeTab === 'my'" (click)="activeTab = 'my'">
+              {{ tabTitles.my }}
+            </button>
+
+            <button
+              class="tab-btn"
+              [class.active]="activeTab === 'mom'"
+              (click)="activeTab = 'mom'"
+            >
+              {{ tabTitles.mom }}
+            </button>
+
+            <button
+              class="tab-btn"
+              [class.active]="activeTab === 'dad'"
+              (click)="activeTab = 'dad'"
+            >
+              {{ tabTitles.dad }}
+            </button>
+          </div>
+
+          <app-purchase-list
+            [title]="tabTitles[activeTab]"
+            [products]="getFilteredProducts(activeTab)"
+          />
+        </ng-container>
         <hr style="margin: 10px 0" />
       </ng-container>
 
@@ -396,12 +360,8 @@
                 <h2 class="card-title">{{ reciepie.name }}</h2>
                 @for (ingredient of reciepie.ingredients; track ingredient.name) {
                   <div class="card-text" style="font-weight: bold">
-                    <p
-                      [innerHTML]="
-                        ingredient.name | highlight: [{ blockOfText: 'Роллтон', color: 'red' }]
-                      "
-                    ></p>
-                    <p style="color: red">{{ ingredient.description }}</p>
+                    <p [innerHTML]="ingredient.name | highlight: reciepieHighlightRules"></p>
+                    <p class="ingredient-note">{{ ingredient.description }}</p>
                   </div>
                   <p></p>
                 }
@@ -420,15 +380,20 @@
         <hr style="margin: 10px 0" />
       </ng-container>
 
+      <ng-container #Menu>
+        <daily-menu-sample />
+      </ng-container>
+
       <ng-template
         #groupTemplate
         let-color="itemColor"
         let-name="itemName"
+        let-subtext="itemSubText"
         let-executor="itemExecutor"
         let-supplier="itemSupplier"
       >
         <!-- innerHTML и интерполяция -->
-        <div [style.color]="color">Название: {{ name }}</div>
+        <div [style.color]="color" [appTooltip]="subtext">Название: {{ name }}</div>
         @if (supplier) {
           <div style="font-weight: bold">Поставщик: {{ supplier }}</div>
         }
@@ -479,6 +444,7 @@
                           context: {
                             itemColor: 'red',
                             itemName: item.name,
+                            itemSubText: item.subtext,
                             itemSupplier: item.supplier,
                             itemExecutor: item.executor,
                           }
@@ -493,6 +459,7 @@
                           context: {
                             itemColor: 'green',
                             itemName: item.name,
+                            itemSubText: item.subtext,
                             itemSupplier: item.supplier,
                             itemExecutor: item.executor,
                           }
@@ -507,6 +474,7 @@
                           context: {
                             itemColor: 'black',
                             itemName: item.name,
+                            itemSubText: item.subtext,
                             itemSupplier: item.supplier,
                             itemExecutor: item.executor,
                           }

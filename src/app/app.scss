@@ -3,48 +3,294 @@ header {
   background-color: #e4e1e1;
 }
 
-//#region table
-.table {
+.container {
+  max-width: 1020px;
+  margin: 0 auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: white;
+}
+
+//#region bank
+/* Главный белый контейнер */
+.bank-card {
   display: flex;
-  flex-direction: column; /* Строки идут вертикально друг за другом */
+  flex-direction: column; /* Жестко ставим элементы друг под другом */
+  gap: 14px;
+  background: #ffffff;
   width: 100%;
-  border: 1px solid #ccc;
+  max-width: 480px; /* Увеличили ширину, чтобы кнопка не переносилась на 2 строки */
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border-top: 5px solid #007a4d;
+  margin: 0 auto;
+  margin-bottom: 24px;
+}
+
+/* Зеленая плашка баланса */
+.balance-header {
+  display: flex;
+  flex-direction: row; /* Текст слева, кнопка Show справа */
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: linear-gradient(135deg, #007a4d 0%, #005837 100%);
+  color: #ffffff;
+  padding: 18px 20px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+
+.balance-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.balance-info span {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.balance-amount {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Кнопка Show */
+.btn-show {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-show:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Строка: инпут + кнопка */
+.action-row {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+}
+
+.bank-input {
+  flex: 1; /* Инпут забирает всё свободное место в строке */
+  min-width: 0; /* Защита от вылезания за пределы flex-контейнера */
+  padding: 12px 14px;
+  border: 1px solid #d9dee4;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #1f2937;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.bank-input:focus {
+  border-color: #007a4d;
+  box-shadow: 0 0 0 3px rgba(0, 122, 77, 0.12);
+}
+
+/* Базовые стили кнопок */
+.btn {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform 0.1s,
+    background-color 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-edit {
+  background-color: #eef2f6;
+  color: #334155;
+}
+.btn-edit:hover {
+  background-color: #e2e8f0;
+}
+
+.btn-income {
+  background-color: #007a4d;
+  color: #ffffff;
+  min-width: 115px;
+}
+.btn-income:hover {
+  background-color: #00623e;
+}
+
+.btn-expense {
+  background-color: #fee2e2;
+  color: #dc2626;
+  min-width: 115px;
+}
+.btn-expense:hover {
+  background-color: #fecaca;
+}
+
+/* Нижняя панель с кнопкой Refresh */
+.footer-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f2f5;
+}
+
+.btn-refresh {
+  background: transparent;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  padding: 8px 28px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-refresh:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+//#endregion
+
+//#region table
+.hospital-section {
+  margin-bottom: 24px;
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 12px 0;
+}
+
+.table-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--table-bg);
+  border: 1px solid var(--table-border);
+  border-radius: 12px;
+  overflow: hidden; // Чтобы скругления обрезали фон строк при наведении
+  box-shadow: var(--shadow-sm);
 }
 
 .table-row {
-  display: flex; /* Ячейки внутри строки выстраиваются в ряд */
-  border-bottom: 1px solid #eee;
-}
+  display: grid;
+  // 1-я колонка: название, 2-я: широкое описание, 3-я: компактная под ширину бейджа
+  grid-template-columns: minmax(200px, 1.2fr) minmax(280px, 2.3fr) minmax(170px, auto);
+  align-items: center; // Выравнивает бейдж и текст по вертикальному центру
+  border-bottom: 1px solid var(--table-border);
+  transition: background-color 0.15s ease;
 
-.table-row:last-child {
-  border-bottom: none;
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:not(.table-header):hover {
+    background-color: var(--table-row-hover);
+  }
 }
 
 .table-header {
-  font-weight: bold;
-  background-color: #f5f5f5;
+  background-color: var(--table-header-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
 }
 
 .table-cell {
-  flex: 1; /* Все ячейки равномерно делят ширину строки */
-  border-right: 1px solid #ccc;
-  &:last-child {
-    border-right: none;
+  padding: 14px 16px;
+  line-height: 1.5;
+  font-size: 0.925rem;
+  // Убрали вертикальные бордеры — без них таблица выглядит гораздо легче и современнее
+}
+
+.cell-title {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cell-desc {
+  font-weight: 400; // Обычное начертание, чтобы выделения из pipe [highlight] читались лучше
+  color: var(--text-secondary);
+}
+
+.cell-status {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+// Адаптив под мобильные экраны (превращает строки в аккуратные карточки)
+@media (max-width: 768px) {
+  .table-header {
+    display: none;
   }
-  font-weight: bold;
-  padding: 10px;
+
+  .table-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 14px 16px;
+  }
+
+  .table-cell {
+    padding: 0;
+  }
 }
 //#endregion
 
 //#region card
+.card-container {
+  max-width: 1020px;
+  margin: 0 auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2937;
+}
+
 .card {
   width: 400px;
-  background-color: #ffffff;
-  border-radius: 10px; //Скругление углов у прямоугольника
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: var(--card-bg);
+  color: var(--card-text);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 20px;
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .card:hover {
@@ -57,6 +303,7 @@ header {
 }
 
 .card-title {
+  color: var(--card-text);
   font-size: 40px;
   margin-bottom: 10px;
 }
@@ -68,12 +315,230 @@ header {
 }
 //#endregion
 
+//#region button
+/* Базовый класс для всех кнопок */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px; /* Отступ, если внутри будет иконка + текст */
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #4b5563;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98); /* Легкий эффект нажатия */
+}
+
+/* Акцентная кнопка (мятно-зеленая, в тон активной вкладке) */
+.btn-primary {
+  color: #059669;
+  background-color: #d1fae5;
+  border-color: #a7f3d0;
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #a7f3d0;
+  border-color: #6ee7b7;
+}
+
+/* Кнопка для удаления или сброса (мягкий красный акцент) */
+.btn-danger {
+  color: #dc2626;
+  background-color: #fee2e2;
+  border-color: #fecaca;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #fecaca;
+  border-color: #fca5a5;
+}
+
+/* Состояние заблокированной кнопки */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+//#endregion
+
+//#region tabs
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 0 auto;
+  margin-bottom: 16px;
+  max-width: 1020px;
+}
+
+.tab-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4b5563;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+  background-color: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+/* Стиль для выбранной (активной) вкладки */
+.tab-btn.active {
+  color: #059669;
+  background-color: #d1fae5;
+  border-color: #a7f3d0;
+  font-weight: 600;
+}
+//#endregion
+
+//#region print
+@media print {
+  /* Скрываем кнопки, табы и поиск */
+  .no-print,
+  .tabs,
+  input {
+    display: none !important;
+  }
+
+  /* Убираем тени и рамки у карточек для экономии краски и чёткости */
+  .product-card {
+    box-shadow: none !important;
+    border: 1px solid #ccc;
+    break-inside: avoid; /* Чтобы карточка не разрывалась между страницами */
+  }
+}
+//#endregion
+
+//#region input
+input[type='text'],
+input[type='number'],
+input[type='date'],
+select {
+  padding: 10px 22px 10px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.4;
+
+  color: #374151;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+
+  outline: none;
+  transition: all 0.2s ease-in-out;
+  box-sizing: border-box;
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+input[type='text']:hover,
+input[type='number']:hover,
+input[type='date']:hover,
+select:hover {
+  border-color: #d1d5db;
+  background-color: #f9fafb;
+}
+
+input[type='text']:focus,
+input[type='number']:focus,
+input[type='date']:focus,
+select:focus {
+  border-color: #10b981;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+input:disabled,
+select:disabled {
+  background-color: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+//#endregion
+
+//#region dark theme
+/* Кнопка "Сохранить расходы за месяц" */
+.btn.btn-primary {
+  background-color: var(--accent-green-bg);
+  color: var(--accent-green-text);
+  border: 1px solid var(--accent-green-border);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn.btn-primary:hover {
+  filter: brightness(1.15);
+}
+
+/* Контейнер вкладок */
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+/* Обычная (неактивная) вкладка */
+.tab-btn {
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+/* Активная вкладка */
+.tab-btn.active {
+  background-color: var(--accent-green-bg);
+  color: var(--accent-green-text);
+  border-color: var(--accent-green-border);
+  font-weight: 600;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border-color);
+}
+//#endregion
+
 .flex-column {
   display: flex;
   flex-direction: column;
 }
 
 .center {
+  display: block;
   margin: 0 auto;
 }
 
@@ -89,6 +554,19 @@ header {
   width: 300px;
 }
 
+.mg-bottom-10 {
+  margin-bottom: 10px;
+}
+
+.mg-bottom-20 {
+  margin-bottom: 20px;
+}
+
 label {
   font-size: 20px;
+}
+
+//Узнать о паттерне работы с цветами
+.ingredient-note {
+  color: #ff6b6b;
 }
