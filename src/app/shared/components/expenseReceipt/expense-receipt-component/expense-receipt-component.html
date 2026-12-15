@@ -1,0 +1,80 @@
+@if (report) {
+  <div class="receipt-wrapper">
+    <!-- Панель управления (скроется при печати) -->
+    <div class="actions no-print">
+      <button class="btn-print" (click)="printReceipt()">🖨️ Распечатать квитанцию (А4)</button>
+    </div>
+
+    <!-- Лист А4 -->
+    <div class="a4-sheet">
+      <header class="receipt-header">
+        <div>
+          <h1 class="title">Отчёт по расходам и доходам</h1>
+          <p class="period">
+            Период: <strong>{{ report.monthLabel }}</strong>
+          </p>
+        </div>
+        <div class="meta">
+          <p>ID отчёта: {{ report.id }}</p>
+          <p>Сформирован: {{ report.savedAt | date: 'dd.MM.yyyy HH:mm' }}</p>
+        </div>
+      </header>
+
+      <!-- Компактная таблица позиций -->
+      <table class="receipt-table">
+        <thead>
+          <tr>
+            <th class="col-num">№</th>
+            <th class="col-name">Наименование</th>
+            <th class="col-cat">Категория</th>
+            <th class="col-qty">Кол-во</th>
+            <th class="col-price">Цена</th>
+            <th class="col-sum">Сумма</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tbody>
+          @for (item of report.items; track $index) {
+            <tr>
+              <td class="col-num">{{ item.index }}</td>
+              <td class="col-name">{{ item.name }}</td>
+              <td class="col-cat">{{ item.category || 'Общее' }}</td>
+              <td class="col-qty">{{ item.count || 1 }}</td>
+              <td class="col-price">{{ item.price | number: '1.2-2' }}</td>
+              <td class="col-sum">{{ item.price! * item.count | number: '1.2-2' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <!-- Блок итогов -->
+      <footer class="receipt-footer">
+        <div class="category-summary">
+          <div class="summary-row">
+            <span>Мои расходы:</span>
+            <span>{{ report.totalsByCategory.my | number: '1.2-2' }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Мамины расходы:</span>
+            <span>{{ report.totalsByCategory.mom | number: '1.2-2' }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Папины расходы:</span>
+            <span>{{ report.totalsByCategory.dad | number: '1.2-2' }}</span>
+          </div>
+        </div>
+
+        <div class="grand-total">
+          <span>ИТОГО ЗА МЕСЯЦ:</span>
+          <span>{{ report.overallTotal | number: '1.2-2' }}</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+} @else {
+  <ng-container *ngTemplateOutlet="emptyState"></ng-container>
+}
+
+<ng-template #emptyState>
+  <p class="empty-msg">Выберите сохранённый месяц для формирования квитанции.</p>
+</ng-template>

@@ -1,0 +1,179 @@
+/* Настройки страницы при печати */
+@page {
+  size: A4 portrait;
+  margin: 12mm; /* Стандартные поля для принтера */
+}
+
+.receipt-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background: #f4f5f7;
+}
+
+.actions {
+  margin-bottom: 16px;
+}
+
+.btn-print {
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-print:hover {
+  background-color: #1d4ed8;
+}
+
+/* Имитация листа А4 на экране */
+.a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 15mm;
+  background: #ffffff;
+  color: #000000;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+
+/* Шапка квитанции */
+.receipt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #000;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.title {
+  margin: 0 0 4px 0;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.period,
+.meta p {
+  margin: 2px 0;
+  font-size: 12px;
+}
+
+.meta {
+  text-align: right;
+  color: #333;
+}
+
+/* Компактная таблица */
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.receipt-table th,
+.receipt-table td {
+  border: 1px solid #444;
+  padding: 5px 8px; /* Компактные отступы, чтобы влезло больше строк */
+  text-align: left;
+}
+
+.receipt-table th {
+  background-color: #f0f0f0;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+/* Выравнивание колонок */
+.col-num {
+  width: 30px;
+  text-align: center !important;
+}
+.col-qty {
+  width: 55px;
+  text-align: center !important;
+}
+.col-price,
+.col-sum {
+  width: 80px;
+  text-align: right !important;
+}
+
+/* Запрещаем разрыв строки таблицы при переходе на второй лист */
+.receipt-table tr {
+  break-inside: avoid;
+}
+
+/* Подвал с итогами */
+.receipt-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  break-inside: avoid;
+}
+
+.category-summary {
+  width: 240px;
+  border-bottom: 1px solid #000;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+
+.grand-total {
+  width: 240px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.empty-msg {
+  font-weight: bold;
+}
+
+/* Правила строго для принтера */
+@media print {
+  body * {
+    visibility: hidden; /* Скрываем весь остальной сайт (меню, шапку, карточки) */
+  }
+
+  .a4-sheet,
+  .a4-sheet * {
+    visibility: visible; /* Оставляем видимой только квитанцию */
+  }
+
+  .receipt-wrapper {
+    padding: 0;
+    background: none;
+  }
+
+  .a4-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    min-height: auto;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

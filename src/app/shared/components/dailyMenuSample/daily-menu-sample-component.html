@@ -1,0 +1,34 @@
+<section class="menu-card">
+  <header class="menu-header">
+    <div>
+      <h2>Пример меню на день</h2>
+      <p class="subtitle">
+        Сбалансированный рацион • Всего: <strong>{{ totalCalories() }} ккал</strong>
+      </p>
+    </div>
+    <button type="button" class="btn-apply" (click)="onApplySample()">Взять за основу</button>
+  </header>
+
+  <div class="meals-list">
+    @for (meal of sampleMeals(); track meal.id) {
+      <article class="meal-item">
+        <div class="meal-meta">
+          <span class="badge">{{ meal.mealType }}</span>
+          <span class="time">{{ meal.time }}</span>
+        </div>
+
+        <div class="meal-content">
+          <h3>{{ meal.title }}</h3>
+          <p>{{ meal.description }}</p>
+        </div>
+
+        <div class="meal-stats">
+          <span class="kcal">{{ meal.calories }} ккал</span>
+          <span class="macros">
+            Б: {{ meal.macros.protein }}г • Ж: {{ meal.macros.fats }}г • У: {{ meal.macros.carbs }}г
+          </span>
+        </div>
+      </article>
+    }
+  </div>
+</section>

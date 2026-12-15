@@ -2,7 +2,7 @@
   <div class="card-body">
     <!-- Шапка карточки с переключателем темы -->
     <div class="card-header">
-      <h2 class="card-title">{{ scheduleData.title }}</h2>
+      <h2 class="card-title">{{ scheduleData()?.title }}</h2>
       <button
         type="button"
         class="theme-toggle"
@@ -15,11 +15,37 @@
 
     <!-- Список задач -->
     <div class="schedule-list">
-      @for (item of scheduleData.items; track $index) {
+      @for (item of scheduleData()?.items; track $index) {
         @if (item.name || item.timeFrom) {
-          <div class="schedule-item">
+          <div
+            class="schedule-item"
+            [class]="item.status || 'scheduled'"
+            (click)="onToggleItemStatus($index)"
+          >
             <span class="item-name" [style.color]="item.color || 'inherit'">
-              {{ item.name || 'Без названия' }}
+              {{ item.name }}
+            </span>
+            <span class="status-badge">
+              @switch (item.status) {
+                @case ('completed') {
+                  ✅ Готово
+                }
+                @case ('paused') {
+                  ⏸ Пауза
+                }
+                @case ('error') {
+                  ❗ С ошибкой
+                }
+                @case ('continued') {
+                  ↻ Продолжается
+                }
+                @case ('declined') {
+                  ❌ Отменено
+                }
+                @default {
+                  🕒 Запланировано
+                }
+              }
             </span>
             @if (item.timeFrom) {
               <span class="item-time">{{ item.timeFrom }}</span>
@@ -30,7 +56,7 @@
     </div>
 
     <!-- Сворачиваемый блок «Подробнее» -->
-    @if (scheduleData.description?.length) {
+    @if (scheduleData()?.description?.length) {
       <div class="details-section">
         <button
           type="button"
@@ -38,13 +64,13 @@
           (click)="toggleDetails()"
           [attr.aria-expanded]="isDetailsOpen()"
         >
-          <span>Подробнее ({{ scheduleData.description.length }})</span>
+          <span>Подробнее ({{ scheduleData()?.description?.length }})</span>
           <span class="chevron" [class.open]="isDetailsOpen()">▼</span>
         </button>
 
         @if (isDetailsOpen()) {
           <div class="notes-list">
-            @for (item of scheduleData.description; track $index) {
+            @for (item of scheduleData()?.description; track $index) {
               <div class="note-card">
                 <div class="note-header">
                   <span class="note-text">{{ item.text }}</span>

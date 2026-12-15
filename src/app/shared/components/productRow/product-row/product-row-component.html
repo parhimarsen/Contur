@@ -1,0 +1,34 @@
+<div class="card-container">
+  <div class="list-header">
+    <h3>{{ title }}</h3>
+    <span class="badge-total">Итого: {{ totalSum | number: '1.2-2' }} р.</span>
+  </div>
+
+  <input type="text" class="search-input" [(ngModel)]="searchQuery" placeholder="Поиск товара..." />
+  <div class="products-grid">
+    @for (item of visibleProducts; track item.id.toString() + item.shop) {
+      <div class="product-card">
+        <!-- Верхняя часть: название и магазин -->
+        <div class="card-top">
+          <div class="product-name">{{ item.name }}</div>
+          <div class="product-meta">
+            <span class="shop-tag">{{ item.shop.join(', ') }}</span>
+            <span class="price-tag">{{ item.price }} р. / шт.</span>
+          </div>
+        </div>
+
+        <!-- Нижняя часть: управление количеством и сумма по позиции -->
+        <div class="card-bottom">
+          <div class="counter-box">
+            <span class="counter-label">Кол-во:</span>
+            <input type="number" class="count-input" [(ngModel)]="item.count" min="0" />
+          </div>
+          <!-- price can be undefined -->
+          <span class="row-sum">{{ item.price! * item.count | number: '1.2-2' }} р.</span>
+        </div>
+      </div>
+    } @empty {
+      <p class="empty-text">В этой категории пока нет покупок</p>
+    }
+  </div>
+</div>
