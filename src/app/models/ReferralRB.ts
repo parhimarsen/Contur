@@ -1,5 +1,6 @@
 import { ActivePeriod } from "./constants/ActivePeriod";
 import { ReferralId } from "./constants/RefferalId";
+import { Statuses } from "./constants/Statuses";
 import { FacilityType } from "./enums/FacilityType";
 
 // Точная дата и время приема в РНПЦ (если это уже талон на время)

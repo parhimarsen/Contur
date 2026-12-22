@@ -20,5 +20,5 @@ export interface TodoItem {
   doctor?: Doctor;
   isRepeat?: 'pervichnoe' | 'povtornoe';
   //Todo статус прямолинеен, отвечает только за мои личные действия
-  status: 'completed' | 'closed' | 'paused';
+  status: 'completed' | 'closed' | 'paused' | 'issued';
 }
